@@ -1,0 +1,44 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"      
+  url      = env("DATABASE_URL") 
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  
+  // Relations
+  borrowedBooks Book[]
+}
+
+model Author {
+  id    Int    @id @default(autoincrement())
+  name  String
+  bio   String?
+  
+  // Relations
+  books Book[]
+}
+
+model Book {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  isbn        String   @unique
+  isAvailable Boolean  @default(true)
+  
+  // Relations
+  authorId    Int
+  author      Author   @relation(fields: [authorId], references: [id])
+  
+  borrowedById Int?
+  borrowedBy   User?   @relation(fields: [borrowedById], references: [id])
+}
