@@ -72,7 +72,4 @@ npm install
 # Start Client
 npm run dev
 
-### Running test
-
-cd backend
-npm run test
+# libOS
